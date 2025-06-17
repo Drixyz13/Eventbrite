@@ -1,0 +1,9 @@
+<div class="container mt-5">
+<h1><%= @event.title %></h1>
+<p><%= @event.description %></p>
+<p><%= "Date : #{@event.start_date.strftime("%d/%m/%Y à %Hh%M")}" %></p>
+<p><%= "Durée : #{@event.duration} minutes" %></p>
+<p><%= "Prix : #{@event.price} euros" %></p>
+<p><%= "Lieu de l'événement : #{@event.location}" %></p>
+<p><%= "Organisateur : #{@event.admin.first_name}  #{@event.admin.last_name} Email -  #{@event.admin.email}" %></p>
+<%= link_to "⬅ Retour aux événements", events_path, class:"btn btn-link mt-3" %>

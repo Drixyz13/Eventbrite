@@ -1,0 +1,25 @@
+<div class="container mt-5">
+  <div class="text-center mb-5">
+    <h1 class="display-4">📅 Tous les événements à venir</h1>
+    <p class="lead">Découvre les événements organisés dans ta ville !</p>
+  </div>
+
+  <div class="row">
+    <% @events.each do |event| %>
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title"><%= event.title %></h5>
+            <p class="card-text"><%= truncate(event.description, length: 100) %></p>
+            <p class="text-muted">
+              📍 <%= event.location %><br>
+              📆 <%= l(event.start_date, format: :long) %><br>
+              ⏱️ <%= event.duration %> min
+            </p>
+            <%= link_to "Voir l'événement", event_path(event), class: "btn btn-primary" %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

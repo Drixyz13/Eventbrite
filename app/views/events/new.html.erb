@@ -1,0 +1,58 @@
+<div class="container mt-5">
+  <h1>Créer un événement</h1>
+
+  <%= form_with model:@event, local:true do |form| %>
+
+    <% if @event.errors.any? %>
+      <div class="alert alert-danger">
+      <h4> Des erreurs sont présentes</h4>
+        <ul>
+          <% @event.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <!-- Titre -->
+    <div class="mb-3">
+      <%= form.label :title, "Titre" %>
+      <%= form.text_field :title, class: "form-control" %>
+    </div>
+
+    <!-- Description -->
+    <div class="mb-3">
+      <%= form.label :description, "Description" %>
+      <%= form.text_area :description, class: "form-control" %>
+    </div>
+
+    <!-- Date de début -->
+    <div class="mb-3">
+      <%= form.label :start_date, "Date et heure de début" %>
+      <%= form.datetime_select :start_date, class: "form-control" %>
+    </div>
+
+    <!-- Durée -->
+    <div class="mb-3">
+      <%= form.label :duration, "Durée" %>
+      <%= form.number_field :duration, class: "form-control" %>
+    </div>
+
+    <!-- Prix -->
+    <div class="mb-3">
+      <%= form.label :price, "Prix" %>
+      <%= form.number_field :price, class: "form-control" %>
+    </div>
+
+    <!-- Lieu -->
+    <div class="mb-3">
+      <%= form.label :location, "Lieux" %>
+      <%= form.text_field :location, class: "form-control" %>
+    </div>
+
+    <%= form.submit "Créé l'événement", class: "btn btn-success" %>
+
+  <% end %>
+
+  <%= link_to "⬅ Retour aux événements", events_path, class: "btn btn-link mt-3" %>
+</div>
